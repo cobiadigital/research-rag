@@ -1,6 +1,6 @@
 {
   "name": "research-rag",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Hybrid (keyword + semantic) research RAG on Cloudflare Workers, exposed to Claude as a remote MCP server",
