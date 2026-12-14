@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "research-rag",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Workers AI: embeddings and PDF/DOCX to text conversion.
+  "ai": { "binding": "AI" },
+
+  // D1 and R2 are created automatically on the first deploy (no IDs needed).
+  "d1_databases": [{ "binding": "DB", "database_name": "research-rag-db" }],
+  "r2_buckets": [{ "binding": "DOCS", "bucket_name": "research-rag-docs" }],
+
+  // Vectorize is NOT auto-created. Create it once in the dashboard:
+  // name "research-rag-index", dimensions 768, metric cosine. See README.
+  "vectorize": [{ "binding": "VECTORIZE", "index_name": "research-rag-index" }],
+
+  "vars": {
+    "EMBED_MODEL": "@cf/google/embeddinggemma-2"
+  }
+  // MCP_TOKEN is a secret: add it in the dashboard under Settings > Variables and Secrets.
+}
